@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TFE 1 · EL · Laden des K-27</title>
+<script src="https://bs1-et.github.io/BS1-Schaltseite/frei.js" data-standard="gesperrt"></script>
+<style>
+:root{--rot:#C62828;--akz:#5d4037;--dunkel:#222;--grau:#666;--hell:#f5f5f5;--gruen:#2e7d32;--blau:#1565c0;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--dunkel);background:#fafafa;line-height:1.45}
+header{display:flex;align-items:center;gap:18px;padding:14px 22px;background:#fff;border-bottom:3px solid var(--rot)}
+header img{height:58px}
+header .t small{color:var(--rot);font-weight:bold;font-size:.8rem;display:block}
+header h1{margin:2px 0 0;font-size:1.35rem}
+main{max-width:1080px;margin:0 auto;padding:18px}
+.intro{background:#fff;border-left:5px solid var(--akz);padding:12px 16px;margin-bottom:18px}
+.ki{background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:8px 12px;font-size:.85rem;margin:10px 0}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.layout-karte .board{grid-template-columns:repeat(4,1fr)}
+.layout-kanban .board{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.board,.layout-karte .board,.layout-kanban .board{grid-template-columns:1fr}}
+.st{background:#fff;border:2px solid #ddd;border-radius:14px;padding:16px 14px 30px;position:relative;min-height:170px}
+.layout-karte .st{border-radius:50% 50% 14px 14px / 30px 30px 14px 14px}
+.layout-pass .st{border-style:dashed}
+.layout-mappe .st{border-radius:4px 14px 14px 14px;border-top:10px solid var(--akz)}
+.layout-laborbuch .st{background:repeating-linear-gradient(#fff,#fff 23px,#e3f2fd 24px)}
+.st h2{margin:0 0 6px;font-size:1.05rem}
+.st .nr{position:absolute;top:-13px;left:14px;background:var(--akz);color:#fff;border-radius:50%;min-width:28px;height:28px;padding:0 6px;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.st .tag{position:absolute;top:-11px;right:12px;background:#fff;border:1px solid var(--akz);color:var(--akz);border-radius:10px;font-size:.72rem;padding:1px 8px}
+.st.locked{opacity:.5;filter:grayscale(1)}
+.st.locked a,.st.locked button,.st.locked input{pointer-events:none}
+.st.locked::after{content:"🔒 gesperrt – erst den Test davor bestehen";position:absolute;bottom:8px;left:14px;font-size:.78rem;color:var(--grau)}
+.st.done{border-color:var(--gruen)}
+.st ul{margin:6px 0 0;padding-left:18px}
+.st a{color:var(--blau)}
+.badge{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:10px;background:var(--hell);margin-top:6px}
+.badge.ok{background:#e8f5e9;color:var(--gruen);font-weight:bold}
+.stempel{display:block;margin-top:8px;font-size:.85rem}
+button{background:var(--akz);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:.95rem;cursor:pointer;margin:2px 0}
+button.sek{background:#555}
+#quiz{display:none;background:#fff;border:2px solid var(--akz);border-radius:14px;padding:18px;margin-top:18px}
+.frage{border-bottom:1px solid #eee;padding:10px 0}
+.frage label{display:block;margin:3px 0;cursor:pointer}
+.fb{margin-top:6px;font-size:.9rem;padding:6px 10px;border-radius:6px;display:none}
+.fb.r{background:#e8f5e9;display:block}.fb.f{background:#ffebee;display:block}
+.koord{font-size:.75rem;color:var(--grau)}
+table.ausw,table.t{border-collapse:collapse;margin-top:10px}
+table.ausw td,table.ausw th,table.t td,table.t th{border:1px solid #ccc;padding:4px 10px;font-size:.9rem;text-align:left}
+input[type=text]{width:130px;padding:4px}
+.extra{background:#fff;border:1px solid #ddd;border-radius:14px;padding:14px 18px;margin-top:18px}
+footer{max-width:1080px;margin:20px auto;padding:8px 18px;border-top:1px solid #ccc;color:var(--grau);font-size:.75rem;display:flex;justify-content:space-between}
+body{overflow-wrap:anywhere}</style>
+</head>
+<body class="layout-mappe">
+<header>
+  <img src="logo_technikerschule.jpg" alt="Logo Technikerschule Bayreuth – Fahrzeugtechnik und Elektromobilität">
+  <div class="t"><small>EL · LG 3 · TFE 1</small><h1>Das Ladegerät lädt zu langsam – Gruppenpuzzle</h1></div>
+</header>
+<main>
+<p><a href="https://bs1-et.github.io/TFE1/el.html">🏠 TFE 1 · Elektrotechnik</a> · <a target="_blank" rel="noopener" href="https://bs1-et.github.io/BS1-Methoden/">📘 Methoden</a></p>
+<div class="intro"><b>Ihr Auftrag:</b> Der K-27 lädt mit gut 4 kW statt 11 kW. Drei Expertengruppen erarbeiten je ein Thema und erklären es ihrer Stammgruppe. Am Ende stehen Diagnosebericht und Erklärblatt. Ihr Fortschritt wird nur in diesem Browser gespeichert.</div>
+<div class="ki"><b>Hinweis zu KI-Werkzeugen:</b> Geben Sie in KI-Werkzeugen keine personenbezogenen Daten ein (Namen, Fotos von Personen, Noten). Prüfen Sie jede KI-Antwort mit Infoblatt, Tabellenbuch oder Messung. Die Verantwortung für Ihr Ergebnis bleibt bei Ihnen.</div>
+<div class="board">
+<div class="st" id="s0"><div class="nr">0</div><div class="tag">Start</div><h2>Messwerte vom Vorabend</h2><ul><li><a target="_blank" rel="noopener" href="pdf/410_EL_Leitsituation-Ladegeraet_27.pdf">Leitsituation</a></li><li><a target="_blank" rel="noopener" href="pdf/478_EL_Diagnosebericht-Laden_27.pdf">Vorlage Bericht und Erklärblatt</a></li><li><a target="_blank" rel="noopener" href="pdf/490_EL_Hilfekarten_27.pdf">Hilfekarten</a></li></ul></div>
+<div class="st" id="a"><div class="nr">A</div><div class="tag">Woche 25</div><h2>Drehstrom, Stern, Dreieck</h2><ul><li><a target="_blank" rel="noopener" href="pdf/420_EL_Infoblatt-Drehstrom_27.pdf">Infoblatt Drehstrom</a></li><li><a target="_blank" rel="noopener" href="pdf/421_EL_Arbeitsblatt-Drehstrom_27.pdf">Arbeitsblatt Drehstrom</a></li></ul><p><button onclick="starte('ta')">Test starten</button></p><span class="badge" id="b_ta">noch nicht bestanden</span><label class="stempel"><input type="checkbox" id="c_a" onchange="stempel('a')"> Labornachweis unterschrieben</label></div>
+<div class="st" id="b"><div class="nr">B</div><div class="tag">Woche 26</div><h2>Ladeleistung und Steuersignal</h2><ul><li><a target="_blank" rel="noopener" href="pdf/430_EL_Infoblatt-Ladeleistung-CP_27.pdf">Infoblatt Ladeleistung</a></li><li><a target="_blank" rel="noopener" href="pdf/431_EL_Labor-Laden-CP_27.pdf">Labor Laden, Steuersignal</a></li></ul><p><button onclick="starte('tb')">Test starten</button></p><span class="badge" id="b_tb">noch nicht bestanden</span><label class="stempel"><input type="checkbox" id="c_b" onchange="stempel('b')"> Labornachweis unterschrieben</label></div>
+<div class="st" id="c"><div class="nr">C</div><div class="tag">Woche 27</div><h2>Transformator</h2><ul><li><a target="_blank" rel="noopener" href="pdf/440_EL_Infoblatt-Transformator_27.pdf">Infoblatt Transformator</a></li><li><a target="_blank" rel="noopener" href="pdf/441_EL_Labor-Transformator_27.pdf">Labor Transformator</a></li></ul><p><button onclick="starte('tc')">Test starten</button></p><span class="badge" id="b_tc">noch nicht bestanden</span><label class="stempel"><input type="checkbox" id="c_c" onchange="stempel('c')"> Labornachweis unterschrieben</label></div>
+<div class="st" id="si"><div class="nr">★</div><div class="tag">Woche 27</div><h2>Bericht und Reflexion</h2><ul><li><a target="_blank" rel="noopener" href="pdf/491_EL_Punktmatrix_27.pdf">Punktmatrix</a></li></ul><p><a target="_blank" rel="noopener" href="https://bs1-et.github.io/BS1-Methoden/#teamarbeit">Teamarbeit</a> · <a target="_blank" rel="noopener" href="https://bs1-et.github.io/BS1-Methoden/#feedback">Feedback</a> · <a target="_blank" rel="noopener" href="https://bs1-et.github.io/BS1-Methoden/#selbstreflexion">Selbstreflexion</a></p><label class="stempel"><input type="checkbox" id="c_si" onchange="stempel('si')"> Bericht und Erklärblatt abgegeben</label></div>
+</div>
+<div id="quiz"></div>
+</main>
+<footer><span>EL · LG 3 · Laden des K-27 · zu LS EL 5</span><span>index.html · Rotmaintal E-Umbau und alle Personen sind frei erfunden</span></footer>
+<script>
+const K="tfe1-el-05-ladegeraet-k27_", TESTS={"ta": {"titel": "Test A – Drehstrom", "fragen": [{"k": "IA3", "t": "Strangspannung 12 V im Stern. Leiterspannung in V? (1 Nachkommastelle)", "num": 20.8, "tol": 0.1, "u": "V", "e": "√3 · 12 V = 20,8 V."}, {"k": "IA3", "t": "3 × 400 V, 10 A, cos φ = 1. Leistung in kW? (2 Nachkommastellen)", "num": 6.93, "tol": 0.02, "u": "kW", "e": "√3 · 400 · 10 = 6,93 kW."}, {"k": "IA2", "t": "Drei gleiche Widerstände werden von Stern auf Dreieck umgeschaltet. Die Leistung …", "o": ["bleibt gleich", "verdreifacht sich", "sinkt auf ein Drittel"], "r": [1], "e": "Jeder Strang bekommt die √3-fache Spannung."}, {"k": "IA2", "t": "Wie groß ist der Neutralleiterstrom bei drei gleichen ohmschen Lasten?", "o": ["null", "so groß wie ein Außenleiterstrom", "dreimal so groß"], "r": [0], "e": "Die drei Ströme heben sich auf."}], "gate": true}, "tb": {"titel": "Test B – Laden", "fragen": [{"k": "IA3", "t": "Tastgrad 40 %. Höchster Ladestrom in A?", "num": 24, "tol": 0.1, "u": "A", "e": "40 · 0,6 A = 24 A."}, {"k": "IA3", "t": "20 kWh aus dem Netz mit 7,4 kW. Ladezeit in h? (1 Nachkommastelle)", "num": 2.7, "tol": 0.05, "u": "h", "e": "20 / 7,4 = 2,7 h."}, {"k": "IC2", "t": "Wallbox erlaubt 32 A, Kabel 20 A, Bordladegerät 16 A. Es fließen höchstens …", "o": ["32 A", "20 A", "16 A"], "r": [2], "e": "Das schwächste Glied bestimmt den Strom."}, {"k": "IA2", "t": "Wann liegt Netzspannung am Typ-2-Stecker an?", "o": ["immer", "sobald der Stecker steckt", "erst wenn das Fahrzeug Ladebereitschaft meldet"], "r": [2], "e": "Erst in Zustand C schaltet die Wallbox ein."}, {"k": "IC3", "t": "Warum lädt ein Serienfahrzeug an der Gleichstromsäule schneller?", "o": ["das Ladegerät sitzt in der Säule und ist viel stärker", "die Batterie ist dort größer", "Gleichstrom hat keine Verluste"], "r": [0], "e": "Der Strom geht am Bordladegerät vorbei."}], "gate": true}, "tc": {"titel": "Test C – Transformator", "fragen": [{"k": "IA3", "t": "400 V / 20 V, N1 = 800. N2?", "num": 40, "tol": 0.1, "u": "", "e": "800 · 20 / 400 = 40."}, {"k": "IA3", "t": "Nennstrom 8 A, Kurzschlussspannung 5 %. Dauerkurzschlussstrom in A?", "num": 160, "tol": 1, "u": "A", "e": "8 A · 100 / 5 = 160 A."}, {"k": "IA2", "t": "Warum arbeitet ein Bordladegerät mit rund 100 kHz?", "o": ["der Transformator wird viel kleiner", "die Batterie braucht Wechselstrom", "das ist leiser"], "r": [0], "e": "Mit hoher Frequenz genügen wenige Windungen und ein kleiner Kern."}, {"k": "IA1", "t": "Was bedeutet galvanisch getrennt?", "o": ["es gibt keine leitende Verbindung", "es fließt kein Strom", "der Kern ist geerdet"], "r": [0], "e": "Die Energie wird über das Magnetfeld übertragen."}], "gate": true}}, ST=[{"id": "s0", "lock": null, "test": null}, {"id": "a", "lock": null, "test": "ta"}, {"id": "b", "lock": null, "test": "tb"}, {"id": "c", "lock": null, "test": "tc"}, {"id": "si", "lock": null, "test": null}];
+function lies(k){try{return JSON.parse(localStorage.getItem(K+k))}catch(e){return null}}
+function schreib(k,v){try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}
+function stand(){
+  for(const id in TESTS){const r=lies(id);const b=document.getElementById('b_'+id);if(!b)continue;
+    if(r){b.textContent=(TESTS[id].gate?(r.p>=80?'bestanden':'nicht bestanden')+' – ':'bearbeitet – ')+r.p+' %';if(!TESTS[id].gate||r.p>=80)b.classList.add('ok');}}
+  for(const s of ST){const el=document.getElementById(s.id);if(!el)continue;
+    if(s.lock){const r=lies(s.lock);if(r&&r.p>=80)el.classList.remove('locked');else el.classList.add('locked');}
+    let fertig=false;if(s.test){const r=lies(s.test);fertig=r&&(r.p>=80||!TESTS[s.test].gate);}
+    const c=document.getElementById('c_'+s.id);if(c){c.checked=!!lies('c_'+s.id);if(c.checked)fertig=true;}
+    el.classList.toggle('done',!!fertig);}
+}
+function stempel(id){schreib('c_'+id,document.getElementById('c_'+id).checked);stand();}
+function starte(id){
+  const s=ST.find(x=>x.test===id);if(s){const el=document.getElementById(s.id);if(el&&el.classList.contains('locked'))return;}
+  const T=TESTS[id],q=document.getElementById('quiz');let h='<h2>'+T.titel+'</h2>';
+  T.fragen.forEach((f,i)=>{h+='<div class="frage"><b>'+(i+1)+'. '+f.t+'</b> <span class="koord">('+f.k+')</span><br>';
+    if(f.num!==undefined)h+='<input type="text" inputmode="decimal" autocomplete="off" placeholder="Zahl, z. B. 12,5" id="f'+i+'"> '+(f.u||'');
+    else f.o.forEach((o,j)=>h+='<label><input type="'+(f.multi?'checkbox':'radio')+'" name="f'+i+'" value="'+j+'"> '+o+'</label>');
+    h+='<div class="fb" id="fb'+i+'"></div></div>';});
+  h+='<p><button onclick="werte(\''+id+'\')">Auswerten</button> <button class="sek" onclick="document.getElementById(\'quiz\').style.display=\'none\'">Schließen</button></p><div id="erg"></div>';
+  q.innerHTML=h;q.style.display='block';q.scrollIntoView({behavior:'smooth'});
+}
+function werte(id){
+  const T=TESTS[id];let ok=0;const k={};
+  T.fragen.forEach((f,i)=>{let r;
+    if(f.num!==undefined){const v=parseFloat((document.getElementById('f'+i).value||'').replace(',','.'));r=!isNaN(v)&&Math.abs(v-f.num)<=f.tol;}
+    else{const sel=[...document.querySelectorAll('input[name=f'+i+']:checked')].map(x=>+x.value).sort().join();r=sel===f.r.slice().sort().join();}
+    if(r)ok++;k[f.k]=k[f.k]||[0,0];k[f.k][1]++;if(r)k[f.k][0]++;
+    const fb=document.getElementById('fb'+i);fb.className='fb '+(r?'r':'f');fb.textContent=(r?'Richtig. ':'Nicht richtig. ')+f.e;});
+  const p=Math.round(ok/T.fragen.length*100);const alt=lies(id);if(!alt||p>=alt.p)schreib(id,{p:p,t:Date.now()});
+  let h='<p><b>Ergebnis: '+ok+' von '+T.fragen.length+' ('+p+' %)'+(T.gate?(p>=80?' – bestanden.':' – noch nicht bestanden. Fehler nacharbeiten und erneut versuchen.'):'')+'</b></p>';
+  h+='<table class="ausw"><tr><th>Koordinate</th><th>richtig</th></tr>';for(const x in k)h+='<tr><td>'+x+'</td><td>'+k[x][0]+' / '+k[x][1]+'</td></tr>';h+='</table>';
+  document.getElementById('erg').innerHTML=h;stand();
+}
+
+
+
+stand();
+</script>
+</body>
+</html>
